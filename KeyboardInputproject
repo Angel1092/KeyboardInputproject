@@ -1,0 +1,57 @@
+// Angel Guerra (angel.guerra@malad.us)
+// For CTE Software Development 2
+// Instructor: Mr. Gross
+
+import java.util.Scanner;
+
+public class KeyboardInputproject {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        // this will read an int
+        try {
+            System.out.print("Enter an integer: ");
+            int intValue = scanner.nextInt();
+            System.out.println("Thank you for inputting the int, I read " + intValue);
+        } catch (Exception e) {
+            System.out.println("Invalid input. That was not an integer.");
+            scanner.nextLine(); // clear bad input
+        }
+
+        // next will read a float
+        try {
+            System.out.print("Enter a float: ");
+            float floatValue = scanner.nextFloat();
+            System.out.println("Thank you for inputting the float, I read " + floatValue);
+        } catch (Exception e) {
+            System.out.println("Invalid input. That was not a float.");
+            scanner.nextLine(); // clear bad input
+        }
+
+        // IMPORTANT: clear leftover newline
+        scanner.nextLine();
+
+        // then will read a line of text
+        System.out.print("Enter a line of text: ");
+        String textLine = scanner.nextLine();
+        System.out.println("Thank you for inputting the line, I read: " + textLine);
+
+        // part 2: first name and last name
+        System.out.print("Enter your first and last name: ");
+        String fullName = scanner.nextLine();
+
+        try {
+            String[] parts = fullName.split(" ");
+            String firstName = parts[0];
+            String lastName = parts[1];
+
+            System.out.println("Hello, Mr/Ms " + lastName);
+            System.out.println("Can I call you " + firstName + "?");
+        } catch (Exception e) {
+            System.out.println("I could not separate your first and last name.");
+        }
+
+        scanner.close();
+    }
+}
